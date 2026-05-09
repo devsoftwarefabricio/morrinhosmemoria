@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Memória Viva de Morrinhos — Arquivo Digital Cultural</title>
+<meta name="description" content="Portal histórico e cultural de Morrinhos, Ceará. Fotografias, documentos, personagens e memórias preservadas em um arquivo digital vivo." />
+<meta property="og:title" content="Memória Viva de Morrinhos" />
+<meta property="og:description" content="Acervo digital de fotografias históricas, documentos e memórias do povo de Morrinhos — Ceará." />
+<meta property="og:image" content="images/hero-igreja.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" />
+
+<style>
+  :root{
+    --paper:#f7f1e3;
+    --ink:#241a10;
+    --sepia:#7a5530;
+    --gold:#b88a3d;
+    --primary:#3a2a1a;
+    --primary-fg:#f7f1e3;
+    --secondary:#ece2cd;
+    --muted:#e6dcc6;
+    --muted-fg:#6b5a44;
+    --border:#d6c8a8;
+    --accent:#b88a3d;
+    --card:#fbf6e8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;border-color:var(--border);}
+  html,body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  img{display:block;max-width:100%;height:auto;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  h1,h2,h3,h4,.font-display{font-family:'Playfair Display',Georgia,serif;letter-spacing:-0.02em;line-height:1.05;}
+  .font-serif{font-family:'Cormorant Garamond',Georgia,serif;}
+  body{background-image:radial-gradient(rgba(120,80,40,0.06) 1px,transparent 1px),radial-gradient(rgba(120,80,40,0.04) 1px,transparent 1px);background-size:3px 3px,7px 7px;background-position:0 0,1px 2px;}
+
+  .container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
+  .narrow{max-width:1024px;margin:0 auto;}
+  .narrower{max-width:880px;margin:0 auto;}
+
+  .eyebrow{font-family:'Inter',sans-serif;text-transform:uppercase;letter-spacing:0.22em;font-size:0.72rem;font-weight:600;color:var(--sepia);}
+  .rule-gold{display:inline-block;width:56px;height:2px;background:var(--gold);}
+  .sepia-tint{filter:sepia(0.25) saturate(1.05) contrast(1.02);}
+  .vignette{box-shadow:inset 0 0 140px rgba(60,30,10,0.55);}
+  .center{text-align:center;}
+
+  /* Header */
+  header{background:var(--paper);border-bottom:1px solid var(--border);}
+  .topbar{border-bottom:1px solid rgba(214,200,168,0.6);}
+  .topbar .inner{max-width:1280px;margin:0 auto;padding:0.5rem 1rem;display:flex;align-items:center;justify-content:space-between;font-size:0.75rem;color:var(--muted-fg);}
+  .topbar .center-text{display:none;letter-spacing:0.25em;text-transform:uppercase;}
+  @media(min-width:640px){.topbar .center-text{display:inline;}}
+  .brand{max-width:1280px;margin:0 auto;padding:2.5rem 1rem;text-align:center;}
+  .brand img{margin:0 auto;height:11rem;width:auto;}
+  @media(min-width:768px){.brand img{height:14rem;}}
+  @media(min-width:1024px){.brand img{height:16rem;}}
+  nav.menu{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(236,226,205,0.4);}
+  nav.menu ul{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem 2rem;padding:0.85rem 1rem;font-size:0.85rem;font-weight:500;text-transform:uppercase;letter-spacing:0.18em;color:rgba(36,26,16,0.8);}
+  nav.menu a:hover{color:var(--accent);}
+
+  /* Hero */
+  .hero{position:relative;height:78vh;min-height:520px;width:100%;overflow:hidden;}
+  .hero img{width:100%;height:100%;object-fit:cover;}
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.35) 50%,transparent 100%);}
+  .hero-content{position:absolute;inset:auto 0 0 0;max-width:1100px;margin:0 auto;padding:0 1.5rem 4rem;text-align:center;color:#fff;}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,7vw,5.5rem);line-height:1.05;margin-top:1rem;}
+  .hero h1 em{font-style:normal;color:var(--gold);display:block;margin-top:0.25em;}
+  .hero p.lead{max-width:42rem;margin:1.5rem auto 0;font-family:'Cormorant Garamond',serif;font-size:1.25rem;line-height:1.6;color:rgba(255,255,255,0.92);}
+  @media(min-width:768px){.hero p.lead{font-size:1.35rem;}}
+  .hero .meta{margin-top:2rem;display:flex;justify-content:center;gap:0.75rem;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.3em;color:rgba(255,255,255,0.7);align-items:center;}
+  .meta-rule{width:40px;height:2px;background:var(--gold);}
+  .eyebrow.light{color:rgba(255,255,255,0.8) !important;}
+
+  /* Sections */
+  section{padding-left:1.5rem;padding-right:1.5rem;}
+  .section-pad{padding-top:5rem;padding-bottom:5rem;}
+  .lead-section{max-width:1024px;margin:0 auto;padding:5rem 1.5rem;text-align:center;}
+  .lead-section h2{font-size:clamp(2rem,4.5vw,3rem);margin-top:0.75rem;}
+  .lead-section p{margin-top:2rem;max-width:50rem;margin-left:auto;margin-right:auto;font-family:'Cormorant Garamond',serif;font-size:1.35rem;line-height:1.7;color:rgba(36,26,16,0.85);}
+
+  /* Articles */
+  .article{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
+  .figure-wide img{width:100%;height:60vh;min-height:420px;object-fit:cover;}
+  figcaption{margin-top:0.75rem;text-align:center;font-size:0.875rem;font-style:italic;color:var(--muted-fg);}
+  .grid-12{display:grid;gap:2.5rem;max-width:1024px;margin:3.5rem auto 0;}
+  @media(min-width:768px){.grid-12{grid-template-columns:repeat(12,1fr);}}
+  .col-4{grid-column:span 4;}
+  .col-8{grid-column:span 8;}
+  @media(max-width:767px){.col-4,.col-8,.col-5,.col-7{grid-column:1/-1;}}
+  .col-5{grid-column:span 5;}
+  .col-7{grid-column:span 7;}
+
+  .dropcap::first-letter{font-family:'Playfair Display',serif;font-size:4.2rem;float:left;line-height:0.9;padding:0.35rem 0.75rem 0 0;color:var(--sepia);}
+  .body-text{font-family:'Cormorant Garamond',serif;font-size:1.25rem;line-height:1.75;color:rgba(36,26,16,0.9);}
+  .body-text + .body-text{margin-top:1.25rem;}
+
+  h3.chapter{font-family:'Playfair Display',serif;font-size:clamp(1.75rem,3.5vw,2.5rem);margin-top:0.5rem;line-height:1.15;}
+
+  /* Gallery */
+  .gallery-wrap{margin-top:6rem;background:rgba(236,226,205,0.4);padding:5rem 1.5rem;}
+  .gallery{max-width:1280px;margin:0 auto;}
+  .gallery-grid{display:grid;gap:1.5rem;margin-top:3rem;}
+  @media(min-width:768px){.gallery-grid{grid-template-columns:repeat(3,1fr);}}
+  .gallery figure{cursor:pointer;}
+  .gallery .img-wrap{overflow:hidden;}
+  .gallery img{aspect-ratio:4/3;width:100%;object-fit:cover;transition:transform 0.7s ease;}
+  .gallery figure:hover img{transform:scale(1.05);}
+  .gallery figcaption{text-align:left;margin-top:1rem;font-style:normal;}
+  .gallery .gtitle{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--ink);}
+  .gallery .gdesc{margin-top:0.25rem;font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:var(--muted-fg);}
+
+  /* Two-col article */
+  .two-col{display:grid;gap:3rem;max-width:1280px;margin:6rem auto 0;padding:0 1.5rem;align-items:center;}
+  @media(min-width:768px){.two-col{grid-template-columns:1fr 1fr;}}
+
+  blockquote{margin-top:2rem;border-left:4px solid var(--accent);padding-left:1.5rem;font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-style:italic;line-height:1.3;color:var(--sepia);}
+  blockquote footer{margin-top:0.75rem;font-size:0.75rem;font-style:normal;text-transform:uppercase;letter-spacing:0.25em;color:var(--muted-fg);}
+
+  /* Banner */
+  .banner{position:relative;margin-top:7rem;}
+  .banner-img{position:relative;height:70vh;min-height:460px;width:100%;overflow:hidden;}
+  .banner-img > img{width:100%;height:100%;object-fit:cover;}
+  .banner-content{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 1.5rem;text-align:center;color:#fff;}
+  .banner-content h3{font-size:clamp(2rem,5vw,3.75rem);margin-top:0.75rem;text-shadow:0 4px 16px rgba(0,0,0,0.4);}
+  .banner-content p{max-width:36rem;margin:1.5rem auto 0;font-family:'Cormorant Garamond',serif;font-size:1.2rem;line-height:1.6;color:rgba(255,255,255,0.92);}
+
+  /* Festa */
+  .festa-section{max-width:1280px;margin:7rem auto 0;padding:0 1.5rem;}
+  .festa-head{max-width:64rem;margin-bottom:3rem;}
+  .festa-head h3{font-size:clamp(2.25rem,5vw,4rem);margin-top:0.75rem;line-height:1.05;}
+  .festa-img{height:68vh;min-height:460px;width:100%;object-fit:cover;}
+  .festa-grid{display:grid;gap:2.5rem;max-width:1024px;margin:3rem auto 0;}
+  @media(min-width:768px){.festa-grid{grid-template-columns:1fr 1fr;}}
+
+  /* Stats */
+  .stats{margin-top:2.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2rem 0;text-align:center;}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2.25rem;color:var(--sepia);}
+  .stat-label{margin-top:0.25rem;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.2em;color:var(--muted-fg);}
+
+  /* Documents */
+  .docs{margin-top:7rem;}
+  .docs-grid{max-width:1280px;margin:0 auto;display:grid;}
+  @media(min-width:768px){.docs-grid{grid-template-columns:1fr 1fr;}}
+  .docs-img img{width:100%;height:100%;min-height:400px;object-fit:cover;}
+  .docs-text{background:var(--primary);color:var(--primary-fg);padding:4rem 2rem;display:flex;flex-direction:column;justify-content:center;}
+  @media(min-width:768px){.docs-text{padding:4rem 4rem;}}
+  .docs-text h3{font-size:clamp(2rem,4vw,3rem);margin-top:0.75rem;line-height:1.15;}
+  .docs-text p{font-family:'Cormorant Garamond',serif;font-size:1.2rem;line-height:1.75;color:rgba(247,241,227,0.9);margin-top:1.25rem;}
+  .docs-text .eyebrow{color:var(--gold) !important;}
+
+  /* CTA */
+  .cta{max-width:880px;margin:7rem auto 0;padding:0 1.5rem;text-align:center;}
+  .cta h3{font-size:clamp(2rem,4.5vw,3rem);margin-top:0.75rem;line-height:1.15;}
+  .cta p{max-width:36rem;margin:2rem auto 0;font-family:'Cormorant Garamond',serif;font-size:1.25rem;line-height:1.6;color:rgba(36,26,16,0.85);}
+
+  /* Footer */
+  footer.site-footer{margin-top:6rem;border-top:4px double rgba(122,85,48,0.4);background:rgba(236,226,205,0.3);}
+  .footer-top{max-width:1280px;margin:0 auto;padding:4rem 1.5rem;display:grid;gap:2.5rem;}
+  @media(min-width:768px){.footer-top{grid-template-columns:repeat(3,1fr);}}
+  .footer-top img{height:7rem;margin:0 auto;}
+  @media(min-width:768px){.footer-top .col-1{text-align:left;}.footer-top .col-1 img{margin:0;}}
+  .footer-top .col-1{text-align:center;}
+  .footer-top .desc{margin-top:1rem;font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.6;color:var(--muted-fg);}
+  .footer-top ul{margin-top:0.75rem;font-family:'Cormorant Garamond',serif;font-size:1.1rem;}
+  .footer-top ul li{margin-bottom:0.5rem;}
+  .footer-top .contact{font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.6;color:var(--muted-fg);margin-top:0.75rem;}
+  .apoiadores{border-top:1px solid var(--border);background:var(--paper);padding:2.5rem 1.5rem;}
+  .apoiadores .inner{max-width:1280px;margin:0 auto;}
+  .apoiadores img{margin:0 auto;width:100%;max-width:1200px;}
+  .copy{border-top:1px solid var(--border);padding:1.25rem 1rem;text-align:center;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.25em;color:var(--muted-fg);}
+
+  /* Search */
+  .search-wrap{max-width:1280px;margin:0 auto;padding:0.85rem 1rem;display:flex;justify-content:center;position:relative;}
+  .search-box{position:relative;width:100%;max-width:560px;}
+  .search-box input{width:100%;padding:0.75rem 1rem 0.75rem 2.75rem;border:1px solid var(--border);background:var(--card);font-family:'Inter',sans-serif;font-size:0.95rem;color:var(--ink);border-radius:2px;transition:border-color .2s,box-shadow .2s;}
+  .search-box input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,138,61,0.18);}
+  .search-box svg{position:absolute;left:0.9rem;top:50%;transform:translateY(-50%);width:1.1rem;height:1.1rem;color:var(--sepia);}
+  .search-results{position:absolute;top:calc(100% + 0.4rem);left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:var(--card);border:1px solid var(--border);box-shadow:0 12px 32px rgba(60,30,10,0.18);max-height:60vh;overflow-y:auto;z-index:50;display:none;}
+  .search-results.open{display:block;}
+  .search-result{display:block;padding:0.85rem 1rem;border-bottom:1px solid var(--border);cursor:pointer;text-align:left;}
+  .search-result:last-child{border-bottom:none;}
+  .search-result:hover{background:var(--secondary);}
+  .search-result .sr-tag{font-size:0.65rem;text-transform:uppercase;letter-spacing:0.2em;color:var(--gold);font-weight:600;}
+  .search-result .sr-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--ink);margin-top:0.2rem;}
+  .search-result .sr-snippet{font-family:'Cormorant Garamond',serif;font-size:0.95rem;color:var(--muted-fg);margin-top:0.25rem;line-height:1.4;}
+  .search-result mark{background:rgba(184,138,61,0.35);color:var(--ink);padding:0 2px;}
+  .search-empty{padding:1rem;text-align:center;font-family:'Cormorant Garamond',serif;color:var(--muted-fg);font-style:italic;}
+  .flash{animation:flash 1.6s ease;}
+  @keyframes flash{0%{box-shadow:0 0 0 0 rgba(184,138,61,0);}30%{box-shadow:0 0 0 10px rgba(184,138,61,0.35);}100%{box-shadow:0 0 0 0 rgba(184,138,61,0);}}
+
+  /* Contribution form */
+  .contribute{margin-top:7rem;background:var(--primary);color:var(--primary-fg);padding:5rem 1.5rem;}
+  .contribute .inner{max-width:1100px;margin:0 auto;display:grid;gap:3rem;}
+  @media(min-width:900px){.contribute .inner{grid-template-columns:1fr 1.2fr;align-items:start;}}
+  .contribute h3{font-size:clamp(2rem,4vw,3rem);margin-top:0.75rem;line-height:1.1;}
+  .contribute .eyebrow{color:var(--gold) !important;}
+  .contribute p.intro{font-family:'Cormorant Garamond',serif;font-size:1.2rem;line-height:1.7;color:rgba(247,241,227,0.9);margin-top:1.5rem;}
+  .contribute ul.tips{margin-top:1.5rem;font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:rgba(247,241,227,0.85);}
+  .contribute ul.tips li{padding-left:1.25rem;position:relative;margin-bottom:0.5rem;}
+  .contribute ul.tips li::before{content:"✦";position:absolute;left:0;color:var(--gold);}
+  .form-card{background:var(--paper);color:var(--ink);padding:2rem;border-radius:2px;}
+  @media(min-width:768px){.form-card{padding:2.5rem;}}
+  .field{margin-bottom:1.25rem;}
+  .field label{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.22em;font-weight:600;color:var(--sepia);margin-bottom:0.45rem;}
+  .field input,.field textarea,.field select{width:100%;padding:0.75rem 0.85rem;border:1px solid var(--border);background:#fff;font-family:'Inter',sans-serif;font-size:0.95rem;color:var(--ink);border-radius:2px;transition:border-color .2s,box-shadow .2s;}
+  .field textarea{min-height:140px;resize:vertical;font-family:'Cormorant Garamond',serif;font-size:1.05rem;line-height:1.5;}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,138,61,0.2);}
+  .field .hint{margin-top:0.4rem;font-size:0.78rem;color:var(--muted-fg);}
+  .field-row{display:grid;gap:1rem;}
+  @media(min-width:600px){.field-row{grid-template-columns:1fr 1fr;}}
+  .file-drop{border:2px dashed var(--border);background:#fff;padding:1.25rem;text-align:center;border-radius:2px;cursor:pointer;transition:border-color .2s,background .2s;}
+  .file-drop:hover,.file-drop.drag{border-color:var(--gold);background:rgba(184,138,61,0.06);}
+  .file-drop p{font-family:'Cormorant Garamond',serif;color:var(--muted-fg);font-size:1rem;}
+  .file-drop strong{color:var(--sepia);}
+  .file-list{margin-top:0.75rem;font-size:0.85rem;color:var(--ink);text-align:left;}
+  .file-list .f-item{padding:0.4rem 0.6rem;background:var(--secondary);border-radius:2px;margin-bottom:0.3rem;display:flex;justify-content:space-between;gap:0.5rem;}
+  .btn{display:inline-block;background:var(--primary);color:var(--primary-fg);padding:0.95rem 1.75rem;border:none;font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:600;text-transform:uppercase;letter-spacing:0.2em;cursor:pointer;border-radius:2px;transition:background .2s,transform .1s;}
+  .btn:hover{background:var(--sepia);}
+  .btn:active{transform:translateY(1px);}
+  .btn[disabled]{opacity:0.6;cursor:not-allowed;}
+  .form-status{margin-top:1rem;font-size:0.9rem;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--sepia);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="inner">
+      <span id="today" style="text-transform:capitalize;letter-spacing:0.05em;"></span>
+      <span class="center-text">Edição Digital · Morrinhos · Ceará</span>
+      <span style="letter-spacing:0.05em;">Arquivo Vivo nº 01</span>
+    </div>
+  </div>
+
+  <div class="brand">
+    <img src="images/logo.png" alt="Memória Viva de Morrinhos — Arquivo Digital Cultural" />
+    <p class="eyebrow" style="margin-top:1rem;">Portal Histórico · Acervo Cultural · Memória Coletiva</p>
+  </div>
+
+  <nav class="menu">
+    <ul>
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#historia">História</a></li>
+      <li><a href="#acervo">Acervo</a></li>
+      <li><a href="#personagens">Personagens</a></li>
+      <li><a href="#cultura">Cultura</a></li>
+      <li><a href="#documentos">Documentos</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#contribuir">Contribuir</a></li>
+    </ul>
+  </nav>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="searchInput" type="search" placeholder="Buscar pessoas, ruas, igrejas, festas, anos, comunidades..." autocomplete="off" />
+      <div id="searchResults" class="search-results" role="listbox"></div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="inicio" class="hero" data-title="A cidade que guarda a alma do sertão" data-tag="Capa" data-keywords="Morrinhos antigo, sertão, igreja matriz, história, capa, abertura, Ceará">
+  <img src="images/hero-igreja.jpg" alt="Vista histórica da igreja matriz de Morrinhos" />
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="eyebrow light">Edição Especial · Patrimônio</p>
+    <h1>A cidade que guarda <em>a alma do sertão</em></h1>
+    <p class="lead">Um mergulho visual na história, na fé e na gente de Morrinhos — das ruas de pedra do século XIX às festas que ainda hoje fazem o povo dançar.</p>
+    <div class="meta">
+      <span>Reportagem</span><span class="meta-rule"></span><span>Acervo Visual</span>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD -->
+<section class="lead-section">
+  <p class="eyebrow">Reportagem de Capa</p>
+  <h2>Morrinhos: três séculos de história entre serras, fé e povo</h2>
+  <span class="rule-gold" style="margin-top:1.5rem;"></span>
+  <p>Fundada nas terras altas do Ceará, Morrinhos cresceu à sombra de morros que lhe deram nome e sob o tilintar dos sinos da matriz. Este arquivo reúne as imagens, os documentos e as vozes que atravessam gerações — e revelam uma cidade feita de memória.</p>
+</section>
+
+<!-- CAPÍTULO I -->
+<article id="historia" class="article" data-title="Das primeiras casas à vila que virou cidade" data-tag="Capítulo I · História" data-keywords="fundação, vila, tropeiros, vaqueiros, capela, século XIX, primeiras famílias, ruas antigas, casas de telha, povoado, Curralinho, Morrinhos antigo, anos 1900, anos 1940">
+  <figure class="figure-wide">
+    <img src="images/historia-rua.jpg" alt="Rua principal de Morrinhos nos anos 1940" loading="lazy" class="sepia-tint" />
+    <figcaption>Rua principal de Morrinhos, registro de meados do século XX. Acervo Memória Viva.</figcaption>
+  </figure>
+
+  <div class="grid-12">
+    <div class="col-4">
+      <p class="eyebrow">Capítulo I</p>
+      <h3 class="chapter">Das primeiras casas à vila que virou cidade</h3>
+      <span class="rule-gold" style="margin-top:1rem;"></span>
+    </div>
+    <div class="col-8">
+      <p class="dropcap body-text">No princípio eram apenas pequenos morros, fazendas dispersas e uma capela erguida à beira do caminho. O povoado nasceu do encontro entre tropeiros, vaqueiros e famílias que vieram do litoral em busca de terra firme. Aos poucos, a fé construiu a igreja, o comércio levantou as primeiras casas de telha e o sertão foi cedendo lugar à vila — que mais tarde se tornaria a Morrinhos que conhecemos hoje.</p>
+      <p class="body-text">Os arquivos paroquiais e os relatos de família reconstituem este percurso. Uma cidade que se ergue não em pedra monumental, mas em hábitos, festas, rezas e histórias passadas de avós para netos, à mesa do café e à sombra dos alpendres.</p>
+    </div>
+  </div>
+</article>
+
+<!-- GALERIA -->
+<section id="acervo" class="gallery-wrap" data-title="A cidade através das décadas" data-tag="Acervo Visual" data-keywords="mercado público, anos 1950, igreja matriz, interior, escola, grupos escolares, fotografias antigas, comércio, comunidade">
+  <div class="gallery">
+    <div class="center">
+      <p class="eyebrow">Acervo Visual</p>
+      <h3 style="font-size:clamp(2rem,4vw,3rem);margin-top:0.5rem;">A cidade através das décadas</h3>
+      <span class="rule-gold" style="margin-top:1.25rem;"></span>
+    </div>
+    <div class="gallery-grid">
+      <figure>
+        <div class="img-wrap"><img src="images/galeria-mercado.jpg" alt="O mercado público de Morrinhos" loading="lazy" class="sepia-tint" /></div>
+        <figcaption><div class="gtitle">O mercado público</div><div class="gdesc">Centro do comércio e da vida social, anos 1950.</div></figcaption>
+      </figure>
+      <figure>
+        <div class="img-wrap"><img src="images/galeria-igreja-interior.jpg" alt="Interior da igreja matriz" loading="lazy" class="sepia-tint" /></div>
+        <figcaption><div class="gtitle">Interior da matriz</div><div class="gdesc">Naves, altares e a fé que atravessa gerações.</div></figcaption>
+      </figure>
+      <figure>
+        <div class="img-wrap"><img src="images/galeria-escola.jpg" alt="Crianças em uniforme escolar" loading="lazy" class="sepia-tint" /></div>
+        <figcaption><div class="gtitle">Turmas de outrora</div><div class="gdesc">Os primeiros grupos escolares de Morrinhos.</div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CAPÍTULO II -->
+<article id="personagens" class="two-col" data-title="O retrato de um povo: hospitalidade, trabalho e fé" data-tag="Capítulo II · Personagens" data-keywords="famílias tradicionais, casa de taipa, vida cotidiana, dona Antônia, moradores, comunidade quilombola, vizinhos, café, alpendre">
+  <figure>
+    <img src="images/historia-familia.jpg" alt="Família morrinhense em frente à casa de taipa, início do século XX" loading="lazy" class="sepia-tint" />
+    <figcaption style="text-align:left;">Família reunida diante da casa de taipa, início do século XX.</figcaption>
+  </figure>
+  <div>
+    <p class="eyebrow">Capítulo II · Vida Cotidiana</p>
+    <h3 class="chapter" style="font-size:clamp(2rem,4vw,3rem);">O retrato de um povo: hospitalidade, trabalho e fé</h3>
+    <span class="rule-gold" style="margin-top:1.25rem;"></span>
+    <p class="body-text" style="margin-top:1.5rem;">Pelas portas das casas simples passavam vizinhos, parentes e viajantes. A mesa era farta no possível, o café estava sempre pronto e as crianças cresciam ouvindo histórias contadas pelos mais velhos. Cada família guardava — e ainda guarda — pedaços de uma memória maior, que é a do próprio município.</p>
+    <blockquote>“A gente é feito do lugar onde nasceu. E Morrinhos mora dentro da gente como mora a luz dentro da manhã.”
+      <footer>— Dona Antônia, moradora há 87 anos</footer>
+    </blockquote>
+  </div>
+</article>
+
+<!-- BANNER -->
+<section class="banner" id="paisagem" data-title="Os morros que batizaram a cidade" data-tag="A Terra · Paisagem" data-keywords="morros, sertão, paisagem, geografia, serra, entardecer, Ceará, terra, localidades">
+  <div class="banner-img">
+    <img src="images/paisagem-sertao.jpg" alt="Paisagem dos morros e do sertão de Morrinhos ao entardecer" loading="lazy" />
+    <div class="vignette" style="position:absolute;inset:0;"></div>
+    <div class="banner-content">
+      <div>
+        <p class="eyebrow light">A Terra</p>
+        <h3>Os morros que batizaram a cidade</h3>
+        <p>Pequenas elevações que pontuam o horizonte e que, vistas de longe, deram à terra o nome que ela carrega há mais de dois séculos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPÍTULO III -->
+<article id="cultura" class="festa-section" data-title="Festas, danças e a alegria que não cabe em palavras" data-tag="Capítulo III · Cultura" data-keywords="São João, festas juninas, quadrilha, banda de música, reisado, novena, São Sebastião, zabumba, danças, eventos, anos 80, cultura popular">
+  <div class="festa-head">
+    <p class="eyebrow">Capítulo III · Cultura Viva</p>
+    <h3>Festas, danças e a alegria que não cabe em palavras</h3>
+    <span class="rule-gold" style="margin-top:1.25rem;"></span>
+  </div>
+  <figure>
+    <img src="images/cultura-festa.jpg" alt="Quadrilha junina e dança popular nas ruas de Morrinhos" loading="lazy" class="festa-img" />
+  </figure>
+  <div class="festa-grid">
+    <p class="body-text">Há um Morrinhos que só se conhece em dia de festa. As novenas de São Sebastião, as quadrilhas de junho, os reisados em janeiro — manifestações que atravessaram o tempo e seguem reunindo gerações inteiras nas ruas, nos terreiros e nas calçadas.</p>
+    <p class="body-text">A cultura popular morrinhense é o coração pulsante deste arquivo. Cada saia rodada, cada toque de zabumba, cada verso improvisado é uma página viva da história da cidade — preservada não em vitrines, mas no corpo e na voz do próprio povo.</p>
+  </div>
+</article>
+
+<!-- MEMÓRIAS -->
+<section class="two-col" id="memorias" style="margin-top:7rem;" data-title="Quem lembra, mantém vivo" data-tag="Memórias do Povo" data-keywords="dona Maria das Dores, anciã, depoimentos, álbuns de família, fotografias, retratos, memória oral, gerações">
+  <figure>
+    <img src="images/memoria-retrato.jpg" alt="Retrato de uma anciã segurando fotografias antigas" loading="lazy" />
+    <figcaption style="text-align:left;">Dona Maria das Dores, guardiã das fotografias da família, 92 anos.</figcaption>
+  </figure>
+  <div>
+    <p class="eyebrow">Memórias do Povo</p>
+    <h3 class="chapter" style="font-size:clamp(2rem,4vw,3rem);">Quem lembra, mantém vivo</h3>
+    <span class="rule-gold" style="margin-top:1.25rem;"></span>
+    <p class="body-text" style="margin-top:1.5rem;">Este projeto começou pelas mãos de quem ainda guarda, em caixas de madeira e álbuns esquecidos, as imagens de uma cidade que muitos só conhecem pelos relatos.</p>
+    <p class="body-text" style="font-size:1.15rem;">Foram dezenas de visitas, conversas e cafés tomados em sala de visitas. De cada encontro, nasceu mais um pedaço deste acervo — um arquivo feito a partir da confiança e do desejo coletivo de não esquecer.</p>
+    <div class="stats">
+      <div><div class="stat-num">+1.200</div><div class="stat-label">Fotografias</div></div>
+      <div><div class="stat-num">87</div><div class="stat-label">Depoimentos</div></div>
+      <div><div class="stat-num">340</div><div class="stat-label">Documentos</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCUMENTOS -->
+<section id="documentos" class="docs" data-title="Cartas, livros de tombo e a escrita do tempo" data-tag="Capítulo IV · Documentos" data-keywords="documentos antigos, cartas, livros de tombo, registros paroquiais, escrituras, ofícios municipais, manuscritos, caligrafia, datas, anos">
+  <div class="docs-grid">
+    <div class="docs-img"><img src="images/documento.jpg" alt="Documento manuscrito antigo em papel envelhecido" loading="lazy" /></div>
+    <div class="docs-text">
+      <p class="eyebrow">Capítulo IV · Documentos</p>
+      <h3>Cartas, livros de tombo e a escrita do tempo</h3>
+      <span class="rule-gold" style="margin-top:1.25rem;background:var(--gold);"></span>
+      <p>Registros paroquiais, escrituras, ofícios municipais e cartas pessoais compõem a parte mais íntima deste acervo. São papéis que guardam — em sua caligrafia rebuscada e em suas manchas de tempo — a textura exata da época em que foram escritos.</p>
+      <p style="font-size:1.1rem;">Cada documento é digitalizado em alta resolução, transcrito e contextualizado para que possa ser lido, citado e estudado por pesquisadores, estudantes e pelo próprio povo morrinhense.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <p class="eyebrow">Participe</p>
+  <h3>A próxima página deste arquivo<br/>pode estar com você</h3>
+  <span class="rule-gold" style="margin-top:1.5rem;"></span>
+  <p>Tem fotografias antigas, cartas, recortes de jornal ou histórias para contar? Ajude a ampliar o Memória Viva de Morrinhos. Cada imagem importa. Cada lembrança conta.</p>
+</section>
+
+<!-- CONTRIBUIR -->
+<section id="contribuir" class="contribute" data-title="Envie sua história, foto ou vídeo" data-tag="Participe · Contribuir" data-keywords="contribuir, enviar, formulário, contato, compartilhar memória, foto, vídeo, depoimento, WhatsApp">
+  <div class="inner">
+    <div>
+      <p class="eyebrow">Compartilhe sua memória</p>
+      <h3>Envie sua história, foto ou vídeo</h3>
+      <span class="rule-gold" style="margin-top:1.25rem;background:var(--gold);"></span>
+      <p class="intro">Toda família morrinhense guarda um pedaço da nossa história. Compartilhe conosco fotografias antigas, vídeos, documentos e relatos. Seu envio será analisado e poderá integrar o acervo público do Memória Viva.</p>
+      <ul class="tips">
+        <li>Aceitamos fotos, vídeos, áudios e documentos digitalizados</li>
+        <li>Conte quem aparece, onde foi e em que ano, se souber</li>
+        <li>Seus dados de contato não serão divulgados</li>
+        <li>O envio é gratuito e voluntário</li>
+      </ul>
+    </div>
+
+    <form id="contribForm" class="form-card" novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="cf-nome">Nome completo *</label>
+          <input id="cf-nome" name="nome" type="text" required maxlength="100" placeholder="Seu nome" />
+        </div>
+        <div class="field">
+          <label for="cf-fone">Telefone / WhatsApp *</label>
+          <input id="cf-fone" name="telefone" type="tel" required maxlength="20" placeholder="(88) 9 9999-9999" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="cf-categoria">Categoria</label>
+        <select id="cf-categoria" name="categoria">
+          <option>História / Memória</option>
+          <option>Fotografia antiga</option>
+          <option>Vídeo</option>
+          <option>Documento</option>
+          <option>Personagem / Família</option>
+          <option>Festa / Evento</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cf-conteudo">Sua história ou descrição *</label>
+        <textarea id="cf-conteudo" name="conteudo" required maxlength="2000" placeholder="Conte aqui a história, identifique pessoas, locais, datas..."></textarea>
+        <p class="hint"><span id="cf-count">0</span>/2000 caracteres</p>
+      </div>
+      <div class="field">
+        <label>Anexar fotos, vídeos ou documentos</label>
+        <label for="cf-anexo" class="file-drop" id="cf-drop">
+          <p><strong>Clique para escolher</strong> ou arraste seus arquivos aqui</p>
+          <p class="hint" style="margin-top:0.4rem;">Imagens, vídeos, áudios ou PDFs</p>
+        </label>
+        <input id="cf-anexo" name="anexo" type="file" multiple accept="image/*,video/*,audio/*,.pdf,.doc,.docx" hidden />
+        <div id="cf-files" class="file-list"></div>
+      </div>
+      <button type="submit" class="btn">Enviar contribuição</button>
+      <p id="cf-status" class="form-status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="col-1">
+      <img src="images/logo.png" alt="Memória Viva de Morrinhos" />
+      <p class="desc">Um arquivo vivo das memórias, imagens e histórias de Morrinhos — Ceará. Patrimônio do povo, preservado em formato digital.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Navegação</p>
+      <ul>
+        <li>História da Cidade</li>
+        <li>Acervo Fotográfico</li>
+        <li>Documentos Antigos</li>
+        <li>Personagens e Memórias</li>
+        <li>Cultura e Tradições</li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow">Contato</p>
+      <p class="contact">Arquivo Digital Cultural<br/>Morrinhos — Ceará, Brasil<br/>contato@memoriavivamorrinhos.org</p>
+    </div>
+  </div>
+  <div class="apoiadores">
+    <div class="inner">
+      <p class="eyebrow center" style="margin-bottom:1.5rem;">Realização e Apoio</p>
+      <img src="images/footer-apoiadores.png" alt="Apoiadores: Governo Municipal de Morrinhos, SNC, Aldir Blanc, Ministério da Cultura, Governo do Brasil" loading="lazy" />
+    </div>
+  </div>
+  <div class="copy">© <span id="year"></span> Memória Viva de Morrinhos · Todos os direitos reservados</div>
+</footer>
+
+<script>
+  document.getElementById('today').textContent = new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- BUSCA INTERNA EM TEMPO REAL ---------- */
+  (function(){
+    const input = document.getElementById('searchInput');
+    const results = document.getElementById('searchResults');
+    if(!input || !results) return;
+
+    // Indexa todas as seções com data-title
+    const items = Array.from(document.querySelectorAll('[data-title]')).map(el => {
+      const text = el.innerText.replace(/\s+/g,' ').trim();
+      return {
+        el,
+        id: el.id || '',
+        title: el.getAttribute('data-title') || '',
+        tag: el.getAttribute('data-tag') || '',
+        keywords: el.getAttribute('data-keywords') || '',
+        text
+      };
+    });
+
+    function norm(s){
+      return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    }
+    function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
+    function highlight(text, q){
+      const nq = norm(q);
+      const nt = norm(text);
+      const i = nt.indexOf(nq);
+      if(i<0) return escapeHtml(text);
+      return escapeHtml(text.slice(0,i)) + '<mark>' + escapeHtml(text.slice(i,i+q.length)) + '</mark>' + escapeHtml(text.slice(i+q.length));
+    }
+    function snippet(text, q){
+      const nq = norm(q);
+      const nt = norm(text);
+      const i = nt.indexOf(nq);
+      if(i<0) return text.slice(0,140) + (text.length>140?'…':'');
+      const start = Math.max(0, i-50);
+      const end = Math.min(text.length, i+q.length+90);
+      return (start>0?'… ':'') + text.slice(start,end) + (end<text.length?' …':'');
+    }
+
+    function render(q){
+      results.innerHTML = '';
+      if(!q || q.length<2){ results.classList.remove('open'); return; }
+      const nq = norm(q);
+      const matches = items
+        .map(it => {
+          const hay = norm(it.title + ' ' + it.tag + ' ' + it.keywords + ' ' + it.text);
+          const idx = hay.indexOf(nq);
+          if(idx<0) return null;
+          // score: títulos e keywords pesam mais
+          const titleHit = norm(it.title).includes(nq) ? 100 : 0;
+          const kwHit = norm(it.keywords).includes(nq) ? 60 : 0;
+          return {it, score: titleHit + kwHit + Math.max(0, 50 - idx/10)};
+        })
+        .filter(Boolean)
+        .sort((a,b)=>b.score-a.score)
+        .slice(0,8);
+
+      if(matches.length===0){
+        results.innerHTML = '<div class="search-empty">Nenhum resultado para "'+escapeHtml(q)+'"</div>';
+        results.classList.add('open');
+        return;
+      }
+      matches.forEach(({it})=>{
+        const a = document.createElement('a');
+        a.href = '#'+it.id;
+        a.className = 'search-result';
+        a.setAttribute('role','option');
+        a.innerHTML =
+          '<div class="sr-tag">'+escapeHtml(it.tag)+'</div>'+
+          '<div class="sr-title">'+highlight(it.title, q)+'</div>'+
+          '<div class="sr-snippet">'+highlight(snippet(it.text, q), q)+'</div>';
+        a.addEventListener('click', (e)=>{
+          e.preventDefault();
+          results.classList.remove('open');
+          input.value = '';
+          if(it.el){
+            it.el.scrollIntoView({behavior:'smooth', block:'start'});
+            it.el.classList.remove('flash');
+            void it.el.offsetWidth;
+            it.el.classList.add('flash');
+          }
+        });
+        results.appendChild(a);
+      });
+      results.classList.add('open');
+    }
+
+    let t;
+    input.addEventListener('input', e => { clearTimeout(t); t = setTimeout(()=>render(e.target.value.trim()), 80); });
+    input.addEventListener('focus', ()=>{ if(input.value.trim().length>=2) render(input.value.trim()); });
+    document.addEventListener('click', (e)=>{
+      if(!e.target.closest('.search-box')) results.classList.remove('open');
+    });
+    input.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ input.value=''; results.classList.remove('open'); }});
+  })();
+
+  /* ---------- FORMULÁRIO DE CONTRIBUIÇÃO ---------- */
+  (function(){
+    const form = document.getElementById('contribForm');
+    if(!form) return;
+    const fileInput = document.getElementById('cf-anexo');
+    const drop = document.getElementById('cf-drop');
+    const list = document.getElementById('cf-files');
+    const status = document.getElementById('cf-status');
+    const conteudo = document.getElementById('cf-conteudo');
+    const counter = document.getElementById('cf-count');
+
+    // Número WhatsApp para receber as contribuições — substitua pelo seu
+    const WHATSAPP_NUMERO = '5588999999999';
+
+    let files = [];
+
+    function renderFiles(){
+      list.innerHTML = '';
+      files.forEach((f, idx)=>{
+        const div = document.createElement('div');
+        div.className = 'f-item';
+        const kb = (f.size/1024).toFixed(0);
+        div.innerHTML = '<span>📎 '+escapeHtml(f.name)+' <em style="color:var(--muted-fg)">('+kb+' KB)</em></span><button type="button" aria-label="Remover" style="background:none;border:none;cursor:pointer;color:var(--sepia);font-weight:700;">×</button>';
+        div.querySelector('button').addEventListener('click', ()=>{ files.splice(idx,1); renderFiles(); });
+        list.appendChild(div);
+      });
+    }
+    function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
+
+    fileInput.addEventListener('change', e => { files = files.concat(Array.from(e.target.files)); renderFiles(); fileInput.value=''; });
+    ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev, e=>{e.preventDefault();drop.classList.add('drag');}));
+    ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev, e=>{e.preventDefault();drop.classList.remove('drag');}));
+    drop.addEventListener('drop', e => { if(e.dataTransfer && e.dataTransfer.files){ files = files.concat(Array.from(e.dataTransfer.files)); renderFiles(); }});
+
+    conteudo.addEventListener('input', ()=>{ counter.textContent = conteudo.value.length; });
+
+    function validatePhone(p){ return /[0-9]{8,}/.test(p.replace(/\D/g,'')); }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const nome = document.getElementById('cf-nome').value.trim();
+      const fone = document.getElementById('cf-fone').value.trim();
+      const cat = document.getElementById('cf-categoria').value;
+      const txt = conteudo.value.trim();
+
+      if(nome.length<2){ status.textContent='Por favor, informe seu nome.'; return; }
+      if(!validatePhone(fone)){ status.textContent='Telefone inválido. Inclua o DDD.'; return; }
+      if(txt.length<10){ status.textContent='Conte um pouco mais sobre sua contribuição.'; return; }
+
+      const lista = files.length
+        ? files.map(f=>'• '+f.name+' ('+(f.size/1024).toFixed(0)+' KB)').join('\n')
+        : '(nenhum arquivo selecionado)';
+
+      const msg =
+'*Memória Viva de Morrinhos — Nova contribuição*\n\n'+
+'*Nome:* '+nome+'\n'+
+'*Telefone:* '+fone+'\n'+
+'*Categoria:* '+cat+'\n\n'+
+'*História / Descrição:*\n'+txt+'\n\n'+
+'*Anexos selecionados:*\n'+lista+'\n\n'+
+'_(Por favor, envie agora os arquivos anexos nesta conversa do WhatsApp)_';
+
+      const url = 'https://wa.me/'+WHATSAPP_NUMERO+'?text='+encodeURIComponent(msg);
+      window.open(url, '_blank');
+      status.textContent = 'Abrimos o WhatsApp para finalizar o envio. Anexe os arquivos selecionados na conversa.';
+      form.reset(); files = []; renderFiles(); counter.textContent='0';
+    });
+  })();
+</script>
+</body>
+</html>
